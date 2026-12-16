@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VARNAM — Kanchipuram Silks</title>
+<meta name="claude:search" content="A luxury Kanchipuram silk saree store website with scroll animations. Hero showroom, six moods in temple-arch frames, try-the-look carousel, pick-a-silk fanned cards, sarees on a rail, muse carousel, bridal collection and a 3D silk ribbon. Noolam-style Indian ethnic e-commerce.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--m:#6b1028;--m2:#8e1838;--g:#c9973a;--g2:#e9c46a;--ink:#1d1d1f;--mut:#6b6b70}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.capture{scrollbar-width:none}body.capture::-webkit-scrollbar{display:none}
+img{display:block}
+.grad{background:linear-gradient(90deg,var(--m) 0%,#b0303f 45%,var(--g) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.serif{font-family:'Playfair',Georgia,serif}
+h2.t{font:800 clamp(34px,3.6vw,56px)/1.02 Inter;letter-spacing:-.035em}
+.kick{font:600 11px Inter;letter-spacing:.26em;text-transform:uppercase;color:var(--m);display:flex;align-items:center;gap:10px}
+.kick:before{content:"";width:26px;height:1px;background:var(--g)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font:600 13px Inter;border:0;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-2px)}
+.btn.m{background:var(--m);color:#fff}.btn.w{background:#fff;color:var(--ink)}
+.btn i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);font-style:normal}
+.btn.w i{background:var(--m);color:#fff}
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1100px,94vw);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(255,255,255,.62);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 30px rgba(60,10,20,.12)}
+nav .lg{font:700 20px Playfair;letter-spacing:.2em;color:var(--m)}
+nav .lk{display:flex;gap:4px}nav .lk a{font:500 12.5px Inter;padding:8px 12px;border-radius:999px;color:var(--ink);text-decoration:none}
+nav .lk a.on{background:var(--m);color:#fff}
+nav.dk{background:rgba(92,12,34,.92);border-color:rgba(233,196,106,.25)}nav.dk .lg{color:var(--g2)}nav.dk .lk a{color:#f6e3c9}nav.dk .lk a.on{background:var(--g2);color:#3a0716}nav.dk .ic{background:rgba(255,255,255,.12);color:#fff}nav.dk .btn.m{background:#fff;color:var(--m)}
+nav .rt{display:flex;gap:8px;align-items:center}
+nav .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:15px}
+nav .bag{position:relative}nav .bag b{position:absolute;top:-3px;right:-3px;background:var(--g);color:#fff;font:700 9px Inter;width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
+/* ticker */
+.tick{background:var(--m);color:var(--g2);overflow:hidden;white-space:nowrap;font:600 11px Inter;letter-spacing:.22em;text-transform:uppercase;padding:9px 0}
+.tick span{display:inline-block;padding-right:40px}
+/* hero */
+#hero{height:260vh;position:relative}
+#hero .st{position:sticky;top:0;height:100vh;overflow:hidden;background:#2a0a10}
+#hero .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+#silk{z-index:2}#show{z-index:1}
+#hero .shade{position:absolute;inset:0;z-index:3;background:linear-gradient(0deg,rgba(25,5,8,.72) 0%,rgba(25,5,8,.15) 45%,rgba(25,5,8,.25) 100%)}
+#intro{position:absolute;inset:0;z-index:4;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12vh;text-align:center;color:#fff;background:linear-gradient(0deg,rgba(25,5,8,.7),rgba(25,5,8,0) 55%)}
+#intro h1{font:600 clamp(70px,13vw,190px)/.9 Playfair;letter-spacing:.12em;text-shadow:0 10px 60px rgba(0,0,0,.4)}
+#intro p{font:500 12px Inter;letter-spacing:.4em;text-transform:uppercase;margin-top:18px;color:var(--g2)}
+#hcopy{position:absolute;z-index:5;left:6vw;bottom:15vh;color:#fff;max-width:620px}
+#hcopy h1{font:800 clamp(48px,6.6vw,104px)/.95 Inter;letter-spacing:-.045em}
+#hcopy p{font:400 16px/1.55 Inter;opacity:.9;margin:18px 0 26px;max-width:440px}
+#hcopy .row{display:flex;gap:10px;flex-wrap:wrap}
+#hstat{position:absolute;z-index:5;right:6vw;bottom:15vh;color:#fff;text-align:right}
+#hstat b{display:block;font:500 44px Playfair}#hstat small{font:500 11px Inter;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+#hero .tick{position:absolute;left:0;right:0;bottom:0;z-index:6}
+/* moods */
+#moods{padding:120px 5vw 110px;background:#fff}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.hd p{max-width:300px;font:400 14px/1.6 Inter;color:var(--mut);text-align:right}
+.arches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
+.arch{text-align:center}
+.arch .fr{position:relative;aspect-ratio:3/4.4;padding:6px;background:linear-gradient(180deg,#f3d58a,#b8862f);clip-path:url(#archClip);filter:drop-shadow(0 14px 24px rgba(107,16,40,.18))}
+.arch .fr div{position:absolute;inset:6px;clip-path:url(#archClip);background-size:cover;background-position:center 18%}
+.arch .fin{width:14px;height:22px;margin:0 auto -4px;background:radial-gradient(circle at 50% 30%,#f7e1a6,#b8862f 70%);border-radius:50% 50% 40% 40%}
+.arch b{display:block;margin-top:16px;font:600 10.5px Inter;letter-spacing:.24em;text-transform:uppercase}
+.arch span{font:italic 500 13px Playfair;color:var(--mut)}
+/* pinned generic */
+.pin{position:relative}.pin>.st{position:sticky;top:0;height:100vh;overflow:hidden}
+/* try the look */
+#look{height:340vh;background:#fff}
+#look .st{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;padding:96px 5vw 40px}
+#look .stage{position:relative;overflow:hidden}
+#look .stage h2{position:absolute;top:0;left:0;z-index:3}
+.models{position:absolute;inset:90px 0 44px 0}
+.mdl{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:.43;background-repeat:no-repeat;background-size:contain!important;filter:drop-shadow(0 16px 18px rgba(0,0,0,.14));transform-origin:50% 100%;background-size:cover;background-position:center bottom}
+.mdl:after{content:"";position:absolute;left:12%;right:12%;bottom:-8px;height:18px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.22),rgba(0,0,0,0) 70%);z-index:-1}
+.cnt{position:absolute;left:0;bottom:0;font:600 12px Inter;letter-spacing:.08em;display:flex;gap:14px;align-items:center;z-index:3}
+.cnt em{font:italic 500 18px Playfair;letter-spacing:0;color:var(--m)}
+.panel{position:relative;z-index:30;align-self:center;border:1px solid #eee;border-radius:22px;padding:20px;box-shadow:0 30px 70px rgba(60,10,20,.08);background:#fff}
+.panel h4{font:700 15px Inter;margin-bottom:12px;display:flex;justify-content:space-between}
+.it{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #f2f2f2}
+.it .th{width:46px;height:46px;border-radius:12px;background-size:cover;background-position:center}
+.it b{font:600 13px Inter;display:block}.it small{font:400 12px Inter;color:var(--mut)}
+.it em{font-style:normal;width:28px;height:28px;border-radius:50%;border:1px solid #ddd;display:grid;place-items:center;font-size:14px}
+.bundle{display:flex;justify-content:space-between;align-items:center;margin:14px 0 12px}
+.bundle s{color:#aaa;font-size:13px}.bundle b{font:700 22px Inter;color:var(--m)}
+/* pick a silk */
+#pick{height:300vh;background:#fbf7f2}
+#pick .st{padding:100px 5vw 0}
+.fan{position:absolute;left:50%;top:58%;width:0;height:0;perspective:1400px}
+.cardS{position:absolute;width:230px;height:350px;left:-115px;top:-175px;border-radius:22px;overflow:hidden;transform-origin:50% 100%;box-shadow:0 30px 60px rgba(40,5,15,.28)}
+.cardS .ttl{position:absolute;left:0;right:0;top:18px;text-align:center;font:400 58px/.86 Anton;text-transform:uppercase;color:rgba(255,255,255,.95);letter-spacing:.01em}
+.cardS .ph{position:absolute;left:0;right:0;bottom:0;height:80%;background-size:contain;background-repeat:no-repeat;background-position:center bottom;filter:drop-shadow(0 -4px 14px rgba(0,0,0,.25))}
+.cardS .pr{position:absolute;left:14px;bottom:14px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.92);font:700 12px Inter}
+.cardS .pl{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:18px}
+.cardS .ht{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:13px;color:var(--m)}
+.hint{position:absolute;left:0;right:0;bottom:4vh;text-align:center;font:italic 500 15px Playfair;color:var(--mut)}
+/* rack */
+#rack{height:300vh;background:#fff}
+#rack .st{padding:100px 5vw 0;text-align:center}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0 0}
+.chips span{padding:8px 14px;border-radius:999px;border:1px solid #e5e5e5;font:500 12px Inter}
+.chips span b{font-weight:700;margin-left:4px;color:var(--mut)}
+.chips span.on{background:var(--m);border-color:var(--m);color:#fff}.chips span.on b{color:var(--g2)}
+.rail{position:absolute;left:4vw;right:4vw;top:30vh;height:4px;border-radius:2px;background:linear-gradient(180deg,#f4f4f6,#a9aab0 60%,#e9e9ec)}
+.hangers{position:absolute;left:4vw;right:4vw;top:calc(30vh - 6px);height:60vh}
+.hg{position:absolute;top:0;width:11.6%;transform-origin:50% 0}
+.hg .hk{position:absolute;left:50%;top:-14px;width:22px;height:30px;margin-left:-11px;border:3px solid #9a9ba1;border-bottom:0;border-radius:12px 12px 0 0}
+.hg .im{position:relative;margin-top:14px;width:100%;aspect-ratio:194/767;background-repeat:no-repeat;filter:drop-shadow(0 10px 14px rgba(0,0,0,.12))}
+.detail{position:absolute;left:50%;top:60%;width:min(760px,92vw);background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:24px 30px;border-radius:24px;box-shadow:0 30px 70px rgba(60,10,20,.12);transform:translate(-50%,-50%);display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center;text-align:left;z-index:4}
+.detail .big{height:54vh;aspect-ratio:194/767;background-repeat:no-repeat;filter:drop-shadow(0 30px 40px rgba(0,0,0,.2))}
+.detail h3{font:600 13px Inter;letter-spacing:.3em;text-transform:uppercase}
+.detail .p{font:700 30px Inter;color:var(--m);margin:10px 0 16px}
+.sizes{display:flex;gap:8px;margin:10px 0 18px}.sizes span{width:42px;height:42px;border-radius:12px;border:1px solid #ddd;display:grid;place-items:center;font:600 12px Inter}.sizes span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* devotion */
+#dev{height:280vh;background:#fff}
+#dev .st{padding:100px 0 0}
+#dev .hd{padding:0 5vw;margin-bottom:0}
+.ring3d{position:absolute;left:50%;top:60%;width:0;height:0;perspective:1600px}
+.rc{position:absolute;width:230px;height:330px;left:-115px;top:-165px;border-radius:18px;overflow:hidden;background-size:cover;background-position:center 20%;box-shadow:0 26px 50px rgba(40,5,15,.25)}
+.rc .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(0deg,rgba(20,4,8,.85),rgba(20,4,8,0));color:#fff}
+.rc .cap small{font:600 9px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--g2)}
+.rc .cap b{display:block;font:600 18px Playfair;margin:3px 0}
+.rc .cap span{font:700 12px Inter}.rc .cap em{display:inline-block;margin-left:8px;font:700 9px Inter;font-style:normal;letter-spacing:.1em;padding:5px 8px;border-radius:999px;background:#fff;color:var(--m)}
+.rc .n{position:absolute;left:12px;top:12px;font:700 11px Inter;color:#fff;background:rgba(0,0,0,.35);padding:4px 8px;border-radius:999px}
+.mq{position:absolute;left:0;right:0;bottom:5vh;white-space:nowrap;font:italic 500 26px Playfair;color:var(--m);overflow:hidden}
+/* drape */
+#drape{padding:110px 5vw;display:grid;grid-template-columns:160px minmax(0,1fr) 160px;gap:28px;align-items:center;height:110vh;overflow:hidden;position:relative}
+.col{height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+.col .tr{display:flex;flex-direction:column;gap:14px}
+.col .tr div{height:210px;border-radius:14px;background-size:cover;background-position:center}
+.film{text-align:center}
+.film .fr{position:relative;aspect-ratio:16/9;padding:10px;border:1px solid var(--g);margin-top:26px}
+.film .fr:before,.film .fr:after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--g)}
+.film .fr:before{left:-6px;top:-6px;border-right:0;border-bottom:0}.film .fr:after{right:-6px;bottom:-6px;border-left:0;border-top:0}
+.film .vid{width:100%;height:100%;background-size:cover;background-position:center;overflow:hidden;position:relative}
+.film .vid i{position:absolute;inset:0;background-size:cover;background-position:center}
+.film .snd{position:absolute;right:22px;top:22px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font:600 11px Inter}
+.film .btn{margin-top:26px}
+/* reels */
+#reels{height:240vh;background:#fff}#reels .st{padding:100px 0 0}#reels .hd{padding:0 5vw;margin-bottom:0}
+.ctl{position:absolute;right:5vw;top:170px;display:flex;gap:8px;align-items:center}.ctl span,.ctl b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid #e3e3e3;font-size:14px}.ctl b{background:var(--ink);color:#fff;border:0;font-size:10px}
+.rl{position:absolute;width:200px;height:356px;left:-100px;top:-178px;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px rgba(30,5,10,.28);background:#000}
+.rl i{position:absolute;inset:0;background-size:cover;background-position:center}
+.rl .cap{position:absolute;left:0;right:0;bottom:0;padding:50px 12px 14px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);color:#fff}
+.rl .cap small{font:600 9px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--g2)}.rl .cap b{display:block;font:600 16px Playfair;margin-top:3px}.rl .cap span{font:500 10px Inter;opacity:.8}
+.rl .top{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;font:600 10px Inter;color:#fff}
+.rl .pl{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--m);font-size:15px}
+.rl .bar{position:absolute;left:12px;right:12px;bottom:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.3)}.rl .bar u{display:block;height:100%;background:var(--g2);border-radius:2px}
+/* bridal */
+#bridal{height:260vh;background:linear-gradient(180deg,#fff,#fbf3ea)}
+#bridal .st{padding:100px 5vw 0;text-align:center}
+.arc2{position:absolute;left:50%;top:50%;width:0;height:0;perspective:1500px}
+.bc{position:absolute;width:220px;height:330px;left:-110px;top:-165px;border-radius:125px 125px 16px 16px;overflow:hidden;background-size:cover;background-position:center 15%;box-shadow:0 26px 50px rgba(40,5,15,.22);border:3px solid transparent}
+.bc.on{border-color:var(--g)}
+.bc .off{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:var(--m);color:#fff;font:700 10px Inter;padding:5px 10px;border-radius:999px}
+.binfo{position:absolute;left:0;right:0;bottom:3vh;z-index:40}
+.binfo b{font:600 22px Playfair;display:block}.binfo small{font:400 13px Inter;color:var(--mut)}.binfo .pr{font:700 22px Inter;color:var(--g);margin:6px 0 10px}
+/* weave */
+#weave{height:260vh;background:#fff}
+#weave .st{padding:100px 5vw 0;text-align:center}
+#gl{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.sw{z-index:2;position:absolute;left:0;right:0;bottom:12vh;display:flex;gap:10px;justify-content:center;align-items:center}
+.sw i{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #ddd}
+.sw i.on{box-shadow:0 0 0 2px var(--m)}
+.wprice{z-index:2;position:absolute;right:6vw;bottom:12vh;text-align:right}.wprice b{display:block;font:700 34px Inter;color:var(--m)}.wprice s{color:#aaa}
+.wname{z-index:2;position:absolute;left:6vw;bottom:12vh;text-align:left}.wname b{font:600 22px Playfair;display:block}.wname small{color:var(--mut);font-size:13px}
+/* footer */
+footer{background:var(--m);color:#f6e7d0;padding:90px 5vw 30px;position:relative;overflow:hidden}
+footer .top{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:40px}
+footer h3{font:800 40px/1 Inter;letter-spacing:-.03em;color:#fff}
+footer h3 em{font:italic 500 1em Playfair;color:var(--g2)}
+footer h5{font:600 11px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--g2);margin-bottom:12px}
+footer p,footer li{font:400 14px/1.9 Inter;list-style:none;opacity:.85}
+footer .big{font:600 clamp(80px,17vw,260px)/.8 Playfair;letter-spacing:.08em;color:rgba(233,196,106,.95);margin-top:60px;text-align:center}
+footer .cp{display:flex;justify-content:space-between;font:400 12px Inter;opacity:.6;margin-top:24px}
+@media(max-width:760px){
+ nav .lk{display:none}nav{padding-left:16px}
+ #intro h1{font-size:64px}
+ #hcopy{left:6vw;right:6vw;bottom:13vh}#hcopy h1{font-size:46px}#hstat{display:none}
+ .arches{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .hd p{text-align:left}
+ #look .st{grid-template-columns:1fr;padding:84px 5vw 20px}
+ #look .panel{display:none}
+ .models{inset:60px 0 40px 0}
+ .cardS{width:165px;height:250px;left:-82px;top:-125px}.cardS .ttl{font-size:40px}
+ .rail{top:40vh}.hangers{top:calc(40vh - 6px)}
+ .detail{grid-template-columns:1fr;gap:10px;text-align:center;justify-items:center}.detail .big{height:40vh}.sizes{justify-content:center}
+ .rc{width:170px;height:250px;left:-85px;top:-125px}.rl{width:150px;height:267px;left:-75px;top:-133px}.ctl{display:none}
+ #drape{grid-template-columns:minmax(0,1fr);height:auto}.col{display:none}
+ .bc{width:190px;height:290px;left:-95px;top:-145px}
+ footer .top{grid-template-columns:1fr 1fr}
+ .wprice,.wname{bottom:20vh}
+ .wname{left:6vw;right:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><clipPath id="archClip" clipPathUnits="objectBoundingBox"><path d="M0,1 L0,0.34 C0,0.2 0.12,0.12 0.26,0.09 C0.36,0.07 0.44,0.04 0.5,0 C0.56,0.04 0.64,0.07 0.74,0.09 C0.88,0.12 1,0.2 1,0.34 L1,1 Z"/></clipPath></svg>
+<nav><div class="lg">VARNAM</div><div class="lk"><a class="on">Home</a><a>Try the Look</a><a>Silks</a><a>The Rack</a><a>Bridal</a><a>Stores</a></div><div class="rt"><span class="ic">♡</span><span class="ic bag">👜<b id="bagn">0</b></span><button class="btn m" style="padding:10px 16px">Visit the Store</button></div></nav>
+
+<section id="hero"><div class="st">
+ <div class="bg" id="show" style="background-image:url(img/showroom.jpg)"></div>
+ <div class="bg" id="silk" style="background-image:url(img/hero2.jpg);background-position:62% 30%"></div>
+ <div class="shade" id="shade"></div>
+ <div id="intro"><div><h1>VARNAM</h1><p>Kanchipuram silks · since 1948</p></div></div>
+ <div id="hcopy"><div class="kick" style="color:var(--g2)">Temple looms of Kanchipuram</div><h1 style="margin-top:14px">Woven for<br>the Gods.</h1><p>Pure mulberry silk and real gold zari, hand-woven over twenty days on the same looms our grandfathers built.</p><div class="row"><button class="btn m">Try the Look <i>→</i></button><button class="btn w">Browse the Rack <i>→</i></button></div></div>
+ <div id="hstat"><b>2,400+</b><small>Handloom sarees</small></div>
+ <div class="tick" id="tk1"></div>
+</div></section>
+
+<div class="tick" id="tkf" style="position:fixed;left:0;right:0;bottom:0;z-index:45;opacity:0"></div>
+<section id="moods"><div class="hd"><div><div class="kick">The Varnam archive</div><h2 class="t" style="margin-top:14px">Six Moods. <span class="grad">Timeless Drapes</span></h2></div><p>Woven by hand, worn for a lifetime. Six moods from our looms, each with its own temple story.</p></div>
+ <div class="arches" id="arches"></div></section>
+
+<section id="look" class="pin"><div class="st"><div class="stage"><div><div class="kick">The styled edit</div><h2 class="t" style="margin-top:12px">Try the <span class="grad">Look.</span></h2></div><div class="models" id="models"></div><div class="cnt"><span id="lcount">1 of 4</span><em id="lname">Neelam Royal</em><span style="color:var(--mut)">· Scroll or drag</span></div></div>
+ <div class="panel"><h4>In this look <span style="color:var(--mut);font-weight:500" id="lpieces">6 pieces</span></h4><div id="items"></div><div class="bundle"><div><small style="color:var(--mut)">Full look · 10% off</small><div><s id="lold">₹96,400</s></div></div><b id="lnew">₹86,760</b></div><button class="btn m" style="width:100%;justify-content:center">Add full look to bag <i>+</i></button></div></div></section>
+
+<section id="pick" class="pin"><div class="st"><div class="hd" style="margin:0"><div><div class="kick">Signature weaves</div><h2 class="t" style="margin-top:12px">Pick a <span class="grad">Silk</span></h2></div><p>Each card is one weave. Tilt it, press it, drop it in your bag.</p></div><div class="fan" id="fan"></div><div class="hint">Tilt a card, press it, poke the silk.</div></div></section>
+
+<section id="rack" class="pin"><div class="st"><div class="kick" style="justify-content:center">The rack</div><h2 class="t" style="margin-top:12px">Every silk, <span class="grad">on the rail.</span></h2><div class="chips" id="chips"><span class="on">All pieces <b>8</b></span><span>Silk Sarees <b>5</b></span><span>Half Sarees <b>2</b></span><span>Checked <b>1</b></span><span>Zari &amp; Brocade <b>4</b></span></div>
+ <div class="rail"></div><div class="hangers" id="hangers"></div>
+ <div class="detail" id="detail" style="opacity:0"><div class="big" id="dbig"></div><div><h3 id="dname">Kanchi Rani</h3><div class="p" id="dprice">₹38,500</div><div style="font:500 12px Inter;color:var(--mut)">Blouse size</div><div class="sizes"><span>34</span><span>36</span><span class="on">38</span><span>40</span><span>42</span></div><button class="btn m">Add to bag <i>+</i></button><div style="margin-top:12px;font:500 12px Inter;color:var(--m)">See availability in stores →</div></div></div>
+ <div style="position:absolute;left:5vw;bottom:3vh;font:500 11px Inter;color:var(--mut)">Explore the collection · 8 pieces · AI-generated studio imagery</div></div></section>
+
+<section id="dev" class="pin"><div class="st"><div class="hd"><div><div class="kick">The muse edit</div><h2 class="t" style="margin-top:12px">Draped in devotion. <span class="grad">Worn in light.</span></h2></div><p>Ten silks, ten muses. Every thread an offering.</p></div><div class="ring3d" id="ring"></div><div class="mq" id="mq"></div></div></section>
+
+<section id="drape"><div class="col"><div class="tr" id="c1"></div></div><div class="film"><div class="kick" style="justify-content:center">The muse film</div><h2 class="t" style="margin-top:12px">Feel the <span class="grad">drape</span></h2><div class="fr"><div class="vid" id="vid"><i id="vi1"></i><i id="vi2"></i></div><span class="snd">♪ Sound off</span></div><button class="btn m">Purchase the Collection <i>→</i></button></div><div class="col"><div class="tr" id="c2"></div></div></section>
+
+<section id="reels" class="pin"><div class="st"><div class="hd"><div><div class="kick">The muse reels</div><h2 class="t" style="margin-top:12px">Silk, <span class="grad">in motion.</span></h2></div><p>Five drapes filmed the way they are meant to be worn: temple steps, monsoon courtyards, a wedding by the sea.</p></div><div class="ctl"><span>‹</span><b>❚❚</b><span>›</span></div><div class="ring3d" id="reelring" style="top:58%"></div></div></section>
+<section id="bridal" class="pin"><div class="st"><div class="kick" style="justify-content:center">For the muhurtham and every vow after</div><h2 class="t" style="margin-top:12px">The Bridal <span class="grad">Collection</span></h2><div class="arc2" id="arc2"></div><div class="binfo"><b id="bname">Manjal Kalyanam Pattu</b><small id="bsub">Pure silk · 4-inch temple border · peacock pallu</small><div class="pr" id="bprice">₹1,24,000</div><button class="btn m">Add to cart <i>+</i></button></div></div></section>
+
+<section id="weave" class="pin"><div class="st"><canvas id="gl"></canvas><div style="position:relative;z-index:2"><div class="kick" style="justify-content:center">Made to order</div><h2 class="t" style="margin-top:12px">Three silks, <span class="grad">one weave.</span></h2><p style="font:400 14px Inter;color:var(--mut);margin-top:10px">Choose a silk to weave it in.</p></div>
+ <div class="wname"><b id="wname">Temple Gold Brocade</b><small>Weaving time · 21 days</small></div><div class="sw" id="sw"></div><div class="wprice"><s id="wold">₹74,000</s><b id="wprice">₹68,130</b></div></div></section>
+
+<footer><div class="top"><div><h3>Woven with heritage.<br><em>Draped for today.</em></h3><p style="margin-top:18px;max-width:360px">Visit our flagship on Gandhi Road, Kanchipuram, or book a video call with our weavers.</p></div><div><h5>Shop</h5><ul><li>Silk sarees</li><li>Half sarees</li><li>Bridal</li><li>Blouses</li></ul></div><div><h5>The house</h5><ul><li>Our looms</li><li>Stores</li><li>Journal</li><li>Care guide</li></ul></div><div><h5>Visit</h5><p>Gandhi Road, Kanchipuram<br>T. Nagar, Chennai<br>Mon–Sun · 10am–9pm</p></div></div>
+ <div class="big">VARNAM</div><div class="cp"><span>© 2027 Varnam Silks · Fictional brand demo</span><span>Made with Three.js · GSAP · Lenis</span></div></footer>
+
+<script src="lib/three.min.js"></script><script src="lib/gsap.min.js"></script><script src="lib/lenis.min.js"></script>
+<script>
+{
+const CAPTURE=/capture/.test(location.search);if(CAPTURE)document.body.classList.add('capture');
+const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,k)=>a+(b-a)*k,ss=x=>{x=cl(x);return x*x*(3-2*x)},eo=x=>{x=cl(x);return 1-Math.pow(1-x,3)},eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const $=s=>document.querySelector(s);
+const IMG=n=>/^m\d$/.test(n)?`img/${n}.webp`:`img/${n}.jpg`;
+// data
+const MOODS=[['Wedding Edit','for the muhurtham','p1'],['Kanchipuram Icons','the classics','p2'],['Royal Blues','for evenings','p3'],['Haldi Gold','for mornings','p4'],['Festive Pinks','for Diwali','p5'],['Ivory Heirlooms','for poojas','p6']];
+const LOOKS=[['Neelam Royal','m1',['Neelam Royal silk saree','₹42,800'],['Magenta brocade blouse','₹6,400'],['Temple choker','₹18,900'],['Jhumkas','₹7,200'],['Ottiyanam waist belt','₹14,600'],['Glass bangles set','₹1,200']],
+ ['Kumkum Kanchi','m2',['Kumkum Kanchi silk saree','₹38,500'],['Gold tissue blouse','₹5,900'],['Lakshmi haram','₹22,400'],['Chandbalis','₹8,100'],['Jasmine jada','₹900'],['Kada pair','₹3,800']],
+ ['Kili Pachai','m3',['Kili Pachai silk saree','₹34,200'],['Rani pink blouse','₹5,200'],['Mango mala','₹19,600'],['Buttalu','₹6,700'],['Vanki armlet','₹9,300'],['Bangles set','₹1,200']],
+ ['Ivory Elephant','m4',['Ivory Elephant silk saree','₹46,900'],['Antique gold blouse','₹6,800'],['Kasu mala','₹24,500'],['Temple jhumkas','₹7,900'],['Ottiyanam','₹14,600'],['Kada pair','₹3,800']]];
+const SILKS=[['Kanchi Rani','#c2185b','m2','₹38,500'],['Palace Check','#f2b10e','m4','₹29,900'],['Bengal Garden','#2e8b3e','m3','₹31,400'],['Sindoor Pattu','#e0552b','m6','₹42,000'],['Neela Megham','#3d8fd6','m1','₹36,800'],['Koorai Check','#7b5ea7','m8','₹27,600'],['Mayil Green','#16a085','m7','₹33,300'],['Magenta Shot','#b0287a','m5','₹35,900']];
+const RACK=[['Kumkum Kanchi','₹38,500'],['Neela Megham','₹36,800'],['Haldi Gold','₹29,900'],['Kili Pachai','₹34,200'],['Festive Rani','₹33,300'],['Palace Check','₹27,600'],['Ivory Heirloom','₹46,900'],['Mayil Kanchi','₹41,200']];
+const MUSE=[['Wine Georgette','₹24,800','p1'],['Agni Tissue','₹31,200','l5'],['Mangalam Pattu','₹46,500','p4'],['Mayil Paithani','₹52,000','p2'],['Kumkum Bridal','₹1,08,000','bride'],['Neelambari','₹37,400','p3'],['Swarna Kanji','₹58,000','p6'],['Rani Pink','₹33,300','p5'],['Zari Morning','₹29,000','l6'],['Temple Dawn','₹41,000','m4']];
+const REELS=[['Marina Morning','Kanjivaram · Chennai','l5','0:42'],['Kaali Banarasi','Banarasi · Varanasi','p3','0:38'],['Pachai Pattu','Silk · Madurai','l6','0:51'],['Galli Sindoor','Pattu · Mylapore','p1','0:29'],['Ponni Kanjivaram','Kanjivaram · Kanchi','bride','0:47'],['Temple Steps','Zari · Thanjavur','p4','0:35'],['Monsoon Court','Silk · Kochi','p2','0:44'],['Sea Vows','Bridal · Mahabs','p5','0:56']];
+const BRIDE=[['Arakku Nischayam Silk','₹98,000','p1','12% off'],['Manjal Kalyanam Pattu','₹1,24,000','bride',''],['Pachai Muhurtham','₹1,06,000','p2','8% off'],['Neela Vivah','₹92,500','p3',''],['Swarna Reception','₹1,38,000','p6','10% off'],['Rani Haldi','₹74,000','p4','']];
+const WEAVES=[['Temple Gold Brocade','₹68,130','₹74,000','#c9973a'],['Royal Blue Zari','₹61,400','₹66,000','#1e4fa3'],['Kumkum Korvai','₹72,800','₹79,500','#b3123a']];
+// build DOM
+const tk='Try the look ✦ Pure zari ✦ Bridal 2027 ✦ The rack ✦ Handloom certified ✦ Free shipping India ✦ ';
+['tk1','tkf'].forEach(id=>{$('#'+id).innerHTML=`<span>${tk.repeat(4)}</span>`});
+$('#arches').innerHTML=MOODS.map(m=>`<div class="arch"><div class="fin"></div><div class="fr"><div style="background-image:url(${IMG(m[2])})"></div></div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('');
+const MNAMES=['Neelam Royal','Kumkum Kanchi','Kili Pachai','Ivory Elephant','Mayil Neelam','Sindoor Pattu','Pachai Kili','Swarna Dawn'];
+$('#models').innerHTML=MNAMES.map((n,i)=>`<div class="mdl" style="background-image:url(${IMG('m'+(i+1))})"></div>`).join('');
+$('#fan').innerHTML=SILKS.map(s=>`<div class="cardS" style="background:${s[1]}"><div class="ttl">${s[0].replace(' ','<br>')}</div><div class="ph" style="background-image:url(${IMG(s[2])})"></div><span class="ht">♡</span><span class="pr">${s[3]}</span><span class="pl">+</span></div>`).join('');
+$('#hangers').innerHTML=RACK.map((r,i)=>`<div class="hg"><div class="hk"></div><div class="im" style="background-image:url(img/rack.webp);background-size:800% 100%;background-position:${i/7*100}% 0"></div></div>`).join('');
+$('#ring').innerHTML=MUSE.map((m,i)=>`<div class="rc" style="background-image:url(${IMG(m[2])})"><span class="n">${String(i+1).padStart(2,'0')}</span><div class="cap"><small>Handloom silk</small><b>${m[0]}</b><span>${m[1]}</span><em>ADD TO CART +</em></div></div>`).join('');
+$('#mq').innerHTML=`<span>${'Ten silks. Ten muses. ✦ Woven by hand. Worn in devotion. ✦ Every thread an offering. ✦ '.repeat(3)}</span>`;
+const colImgs=['l1','l2','l3','l4','l5','l6','p2','p5'];
+$('#c1').innerHTML=[...colImgs,...colImgs].map(n=>`<div style="background-image:url(${IMG(n)})"></div>`).join('');
+$('#c2').innerHTML=[...colImgs].reverse().concat([...colImgs].reverse()).map(n=>`<div style="background-image:url(${IMG(n)})"></div>`).join('');
+$('#vi1').style.backgroundImage=`url(${IMG('l5')})`;$('#vi2').style.backgroundImage=`url(${IMG('bride')})`;
+$('#reelring').innerHTML=REELS.map((m,i)=>`<div class="rl"><i style="background-image:url(${IMG(m[2])})"></i><div class="top"><span>REEL ${String(i+1).padStart(2,'0')}</span><span>${m[3]}</span></div><span class="pl">▶</span><div class="cap"><small>${m[1]}</small><b>${m[0]}</b></div><div class="bar"><u></u></div></div>`).join('');
+$('#arc2').innerHTML=BRIDE.map(b=>`<div class="bc" style="background-image:url(${IMG(b[2])})">${b[3]?`<span class="off">${b[3]}</span>`:''}</div>`).join('');
+$('#sw').innerHTML=['#c9973a','#1e4fa3','#b3123a','#2e7d32','#8e24aa','#ec7a1c','#111','#f1e4c8'].map((c,i)=>`<i style="background:${c}" class="${i?'':'on'}"></i>`).join('');
+const mdl=[...document.querySelectorAll('.mdl')],cards=[...document.querySelectorAll('.cardS')],hgs=[...document.querySelectorAll('.hg')],rcs=[...document.querySelectorAll('.rc')],bcs=[...document.querySelectorAll('.bc')],rls=[...document.querySelectorAll('.rl')],arches=[...document.querySelectorAll('.arch')],sws=[...document.querySelectorAll('#sw i')];
+function itemsFor(l){return l.slice(2).map((it,i)=>`<div class="it"><div class="th" style="background-image:url(${IMG(i==0?l[1]:['p1','p2','p3','p4','p5','p6'][i%6])});background-position:center ${i==0?'35%':'60%'}"></div><div><b>${it[0]}</b><small>${it[1]}</small></div><em>+</em></div>`).join('')}
+let lastLook=-1;
+// pinned progress helper
+const lp=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+const vis=el=>{const r=el.getBoundingClientRect();return cl((innerHeight-r.top)/(innerHeight*.75))};
+
+/* ---------- three.js silk ribbon ---------- */
+const canvas=$('#gl');const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:CAPTURE});
+renderer.setPixelRatio(CAPTURE?1:Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,9);
+scene.add(new THREE.HemisphereLight(0xffffff,0xf3e6d8,1.6));const dl=new THREE.DirectionalLight(0xffffff,2.2);dl.position.set(2,4,6);scene.add(dl);
+const tex=new THREE.TextureLoader().load('img/silk.jpg');tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.MirroredRepeatWrapping;
+const U={t:{value:0},tint:{value:new THREE.Color('#ffffff')},map:{value:tex},mix:{value:0}};
+const geo=new THREE.PlaneGeometry(14,2.2,220,24);
+const ribM=new THREE.MeshStandardMaterial({map:tex,side:THREE.DoubleSide,roughness:.35,metalness:.25});
+ribM.onBeforeCompile=sh=>{sh.uniforms.t=U.t;sh.uniforms.tint=U.tint;sh.uniforms.mixT=U.mix;
+ sh.vertexShader='uniform float t;\n'+sh.vertexShader.replace('#include <begin_vertex>',`vec3 transformed=position;float w=sin(position.x*.55+t*1.1)*.9+sin(position.x*1.3-t*.7)*.25;transformed.y+=w;transformed.z+=cos(position.x*.5+t*.9)*1.2+position.y*sin(position.x*.4+t)*.35;`).replace('#include <beginnormal_vertex>',`vec3 objectNormal=normalize(vec3(-cos(position.x*.55+t*1.1)*.5,0.,1.));`);
+ sh.fragmentShader='uniform vec3 tint;uniform float mixT;\n'+sh.fragmentShader.replace('#include <map_fragment>',`vec4 sampledDiffuseColor=texture2D(map,vMapUv*vec2(2.2,1.));float l=dot(sampledDiffuseColor.rgb,vec3(.3,.59,.11));vec3 tinted=mix(sampledDiffuseColor.rgb,tint*(.35+1.1*l)+vec3(1.,.85,.4)*pow(l,3.)*.6,mixT);diffuseColor*=vec4(tinted,1.);`)};
+const rib=new THREE.Mesh(geo,ribM);rib.rotation.z=-.08;scene.add(rib);
+const thread=[];for(let i=0;i<3;i++){const pts=[];for(let k=0;k<=80;k++){const x=-8+k*.2;pts.push(new THREE.Vector3(x,0,0))}const g=new THREE.BufferGeometry().setFromPoints(pts);const ln=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xc9a26a,transparent:true,opacity:.55}));scene.add(ln);thread.push(ln)}
+function resizeGL(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?60:35;cam.updateProjectionMatrix()}
+addEventListener('resize',resizeGL);resizeGL();
+
+/* ---------- frame ---------- */
+let bag=0;
+function frame(t){
+ const mob=innerWidth<760;
+ // hero
+ const h=lp($('#hero'));const intro=eo(cl(t/1.4));
+ const reveal=ss((h-.12)/.4);
+ $('#silk').style.opacity=(1-reveal).toFixed(3);$('#silk').style.transform=`scale(${(1.08+reveal*.35-intro*.06).toFixed(4)})`;
+ $('#show').style.transform=`scale(${(1.22-reveal*.14-h*.06).toFixed(4)}) translateY(${(h*-2).toFixed(2)}%)`;
+ $('#intro').style.opacity=(intro*(1-ss((h-.05)/.18))).toFixed(3);$('#intro').style.transform=`scale(${(1+h*.4).toFixed(3)})`;
+ const hc=ss((h-.4)/.18);$('#hcopy').style.opacity=hc;$('#hcopy').style.transform=`translateY(${(1-hc)*40}px)`;$('#hstat').style.opacity=hc;
+ $('#shade').style.opacity=.45+hc*.55;
+ $('#tk1').firstChild.style.transform=`translateX(${-((t*40+h*600)%1200)}px)`;$('#tkf').style.opacity=h>=.999?1:0;$('#tkf').firstChild.style.transform=`translateX(${-((t*40+scrollY*.3)%1200)}px)`;
+ nav_on(h>=.999?1:0);const navI=[[0,'#hero'],[1,'#look'],[2,'#pick'],[3,'#rack'],[4,'#bridal']];let act=0;navI.forEach(([k,id])=>{if($(id).getBoundingClientRect().top<innerHeight*.5)act=k});[...document.querySelectorAll('nav .lk a')].forEach((a,i)=>a.classList.toggle('on',i==act));
+ // moods
+ arches.forEach((a,i)=>{const k=eo((vis($('#moods'))-.15-i*.06)/.5);a.style.opacity=k;a.style.transform=`translateY(${(1-k)*60+Math.sin(t*1.2+i)*4}px)`});
+ // try the look
+ const L=lp($('#look'));const pos=L*7.0;const cur=Math.round(cl(pos,0,7));
+ mdl.forEach((m,i)=>{const d=i-pos;const ad=Math.abs(d);const x=d*(mob?92:118);const s=1-Math.min(ad,2.5)*.07;m.style.transform=`translateX(calc(-50% + ${x}%)) scale(${s})`;m.style.filter=`blur(${Math.min(ad*1.4,3.2).toFixed(1)}px)`;m.style.opacity=(1-ss((ad-2.2)/.8)).toFixed(3);m.style.zIndex=10-Math.round(ad*2)});
+ if(cur!==lastLook){lastLook=cur;const l=LOOKS[cur%4].slice();l[1]='m'+(cur+1);$('#items').innerHTML=itemsFor(l);$('#lname').textContent=MNAMES[cur];$('#lcount').textContent=`${cur+1} of 8`;
+  const tot=l.slice(2).reduce((a,b)=>a+ +b[1].replace(/[₹,]/g,''),0);$('#lold').textContent='₹'+tot.toLocaleString('en-IN');$('#lnew').textContent='₹'+Math.round(tot*.9).toLocaleString('en-IN')}
+ // pick a silk fan
+ const P=lp($('#pick'));const off=P*4.6-1.8;
+ cards.forEach((c,i)=>{const d=i-3-off;const ad=Math.abs(d);const press=(i==3&&P>.55&&P<.72)?.95:1;const sp=mob?175:248;
+  c.style.transform=`translate(${(d*sp).toFixed(1)}px,${(ad*ad*(mob?5:7)).toFixed(1)}px) rotate(${(d*2.2).toFixed(2)}deg) rotateY(${(-d*5+Math.sin(t*1.3+i)*3).toFixed(2)}deg) rotateX(${(Math.cos(t+i)*2).toFixed(2)}deg) scale(${press})`;c.style.zIndex=20-Math.round(ad*2);c.style.opacity=(1-ss((ad-3.6)/.6)).toFixed(3)});
+ const pin=$('#pick .st');const k3=eo(vis($('#pick'))*1.2);$('#fan').style.transform=`translateY(${(1-k3)*200}px)`;
+ // rack
+ const RK=lp($('#rack'));const det=ss((RK-.62)/.12);
+ hgs.forEach((g,i)=>{const enter=eo((RK*2.2-i*.09));const x=lerp(110,i*12.5+(mob?0:0),enter);const sway=Math.sin(t*1.6+i*.9)*(2.5*(1-enter)+1.2)+(1-enter)*-14;
+  const sel=i==0;g.style.left=x+'%';
+  g.style.transform=`rotate(${sway.toFixed(2)}deg) translateY(${(sel?det*-30:0)}px)`;g.style.opacity=(1-det*.55).toFixed(3);g.style.filter=`blur(${(det*2.2).toFixed(1)}px)`});
+ const chips=[...document.querySelectorAll('#chips span')];const ci=Math.min(4,Math.floor(cl((RK-.3)/.3)*5));chips.forEach((c,i)=>c.classList.toggle('on',RK<.3?i==0:i==ci));
+ const D=$('#detail');D.style.opacity=det;D.style.transform=`translate(-50%,${-50+(1-det)*6}%) scale(${.94+det*.06})`;
+ const sx=cl((RK-.76)/.2)*2;const sk=Math.min(1,Math.floor(sx));const selF=sk+eio(cl((sx-sk-.4)/.6));const sel=Math.min(7,Math.round(selF));$('#dbig').style.background=`url(img/rack.webp) ${(selF/7*100).toFixed(3)}% 0/800% 100% no-repeat`;$('#dname').textContent=RACK[sel][0];$('#dprice').textContent=RACK[sel][1];
+ // devotion ring (3D curved carousel)
+ const DV=lp($('#dev'));const rot=DV*7.5-1;
+ rcs.forEach((c,i)=>{const a=(i-rot)*(mob?0.36:0.27);const R=mob?520:950;const x=Math.sin(a)*R,z=(Math.cos(a)-1)*R;c.style.transform=`translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${(a*57.3).toFixed(2)}deg)`;c.style.opacity=(1-ss((Math.abs(a)-1.1)/.4)).toFixed(3);c.style.zIndex=100-Math.round(Math.abs(a)*20)});
+ $('#mq').firstChild.style.transform=`translateX(${-((t*50+DV*900)%1400)}px)`;
+ // drape columns
+ const dr=$('#drape').getBoundingClientRect();const dv=-dr.top;
+ $('#c1').style.transform=`translateY(${-((t*30+dv*.5)%900)}px)`;$('#c2').style.transform=`translateY(${-900+((t*30+dv*.5)%900)}px)`;
+ const xf=ss(((t*.25)%2>1?1:0)*1);const ph=(t*.25)%2;const a2=ss((ph-.85)/.3)*(1-ss((ph-1.85)/.3));
+ $('#vi1').style.transform=`scale(${1.05+((t*.03)%.12)})`;$('#vi2').style.opacity=a2;$('#vi2').style.transform=`scale(${1.05+((t*.02)%.1)})`;
+ // reels arc
+ const RL=lp($('#reels'));const rr=RL*6-1;rls.forEach((c,i)=>{const a=(i-rr)*(mob?.34:.24);const R=mob?480:820;const ad=Math.abs(i-rr);const sc=1+Math.max(0,1-ad)*.22;c.style.transform=`translate3d(${(Math.sin(a)*R).toFixed(1)}px,0,${((Math.cos(a)-1)*R).toFixed(1)}px) rotateY(${(a*57.3).toFixed(2)}deg) scale(${sc.toFixed(3)})`;c.style.zIndex=100-Math.round(ad*10);c.style.opacity=(1-ss((Math.abs(a)-1.05)/.35)).toFixed(3);const on=ad<.5;c.querySelector('.pl').style.opacity=on?1:0;c.querySelector('i').style.transform=`scale(${(1.06+(on?(t*.04)%.14:0)).toFixed(3)})`;c.querySelector('u').style.width=(on?((t*12)%100):0)+'%'});
+ // bridal arc
+ const B=lp($('#bridal'));const bo=B*4-1.5+1.5;const bcur=Math.round(cl(bo,0,5));
+ bcs.forEach((c,i)=>{const d=i-bo;const ad=Math.abs(d);c.style.transform=`translate3d(${(d*(mob?150:230)).toFixed(1)}px,${(ad*ad*16).toFixed(1)}px,${(-ad*140).toFixed(1)}px) rotateY(${(-d*22).toFixed(2)}deg) rotateZ(${(d*4).toFixed(2)}deg)`;c.style.opacity=(1-ss((ad-2.4)/.6)).toFixed(3);c.style.zIndex=30-Math.round(ad*4);c.classList.toggle('on',i==bcur)});
+ $('#bname').textContent=BRIDE[bcur][0];$('#bprice').textContent=BRIDE[bcur][1];
+ // weave (three.js)
+ const W=lp($('#weave'));const wi=Math.min(2,Math.floor(cl(W*1.15)*3));const wk=WEAVES[wi];
+ U.t.value=t+W*6;U.tint.value.set(wk[3]);U.mix.value=wi==0?.0:.85;
+ $('#wname').textContent=wk[0];$('#wprice').textContent=wk[1];$('#wold').textContent=wk[2];sws.forEach((s,i)=>s.classList.toggle('on',i==wi));
+ const wr=$('#weave .st').getBoundingClientRect();
+ if(wr.top<innerHeight&&wr.bottom>0){const enter=eo(cl(W*3));rib.position.x=lerp(-16,0,enter);rib.position.y=mob?-.6:-.7;rib.scale.setScalar(mob?.55:.82);
+  thread.forEach((ln,j)=>{const p=ln.geometry.attributes.position;for(let k=0;k<p.count;k++){const x=-8+k*.2;p.setY(k,(Math.sin(x*.55+U.t.value*1.1)*.9-1.4-j*.25)*(mob?.55:.82)-.7+Math.sin(x*2+j+t)*.05);p.setZ(k,Math.cos(x*.5+U.t.value*.9)*1.2)}p.needsUpdate=true;ln.position.x=rib.position.x;ln.scale.x=mob?.55:.82});
+  renderer.render(scene,cam)}
+ $('#bagn').textContent=bag+(P>.6?1:0)+(RK>.8?1:0);
+}
+let navDark=0;function nav_on(v){$('nav').classList.toggle('dk',v>0)}
+// loop
+const t0=performance.now();
+if(!CAPTURE){const lenis=new Lenis({lerp:.085,syncTouch:true});const loop=n=>{lenis.raf(n);frame((n-t0)/1000);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ document.querySelectorAll('.cardS').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();gsap.to(c,{'--rx':0,duration:.3})});c.onclick=()=>{bag++;gsap.fromTo(c,{scale:.92},{scale:1,duration:.5,ease:'power3.out'})}});
+ document.querySelectorAll('.btn').forEach(b=>b.addEventListener('click',()=>gsap.fromTo(b,{scale:.94},{scale:1,duration:.45,ease:'power3.out'})));
+ sws.forEach((s,i)=>s.onclick=()=>{});
+}else{
+ window.__seek=(t,p)=>{const max=document.documentElement.scrollHeight-innerHeight;window.scrollTo(0,Math.round(p*max));frame(t)};
+}
+const imgs=[...document.querySelectorAll('[style*="url("]')];
+window.__ready=Promise.all([document.fonts.ready,...['silk','showroom','rack','p1','m1','bride','l1'].map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=IMG(n)}))]).then(()=>new Promise(r=>{let n=0;const c=setInterval(()=>{if(tex.image||++n>60){clearInterval(c);r()}},50)}));
+}
+</script>
+</body>
+</html>
